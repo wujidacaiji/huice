@@ -1,0 +1,948 @@
+/* stylelint-disable no-descending-specificity */
+body {
+  // 避免popover闪烁
+  overflow: hidden;
+
+  --el-text-color-regular: var(--easy-font-color, #242933);
+  --el-fill-color-light: var(--easy-area-bg-color, #f8f8f9);
+
+  --dialog-title-color: var(--easy-font-color, #242933);
+  --dialog-title-weight: 600;
+}
+
+/* dialog style */
+.easy-msgbox-dlg {
+  // 不加这个dialog中的drawer就是全局的, 原因不清
+  transform: translate(0, 0);
+  max-width: 100% !important;
+
+  .el-message-box__close.el-icon {
+    color: var(--easy-font-color, #242933);
+  }
+
+  .el-message-box__header {
+    box-sizing: border-box;
+    height: 46px;
+    border-bottom: 1px solid #e6e9ef;
+
+    .el-message-box__title {
+      font-size: 14px;
+      font-weight: var(--dialog-title-weight);
+      color: var(--dialog-title-color);
+    }
+  }
+
+  .el-message-box__content {
+    box-sizing: border-box;
+    height: calc(100% - 40px);
+    overflow: auto;
+  }
+
+  .el-message-box__content[footer] {
+    height: calc(100% - 90px);
+    //box-sizing: border-box;
+  }
+
+  .el-message-box__container {
+    height: 100%;
+  }
+
+  .el-message-box__message {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .el-message-box__btns {
+    margin-right: 10px;
+
+    .el-button {
+      border: var(--el-border);
+      border-color: var(--el-button-border-color);
+      padding: 0 12px;
+    }
+  }
+}
+
+.easy-msgbox-modal.el-overlay.easy-msgbox-transparent {
+  background-color: transparent !important;
+  pointer-events: none;
+
+  .el-message-box {
+    pointer-events: auto;
+  }
+}
+
+.easy-msgbox-modal.el-overlay,
+.easy-drawer.el-overlay {
+  --el-overlay-color-lighter: rgba(0, 0, 0, 0.3);
+  &.global-bg-transparent {
+    --el-overlay-color-lighter: transparent;
+  }
+
+  // TODO 阻止覆盖
+  background-color: var(--el-overlay-color-lighter) !important;
+}
+
+.easy-msgbox {
+  .el-message-box__input {
+    .el-input__wrapper,
+    .el-input__wrapper:hover {
+      box-shadow: 0 0 0 1px var(--el-input-border-color, var(--el-border-color))
+        inset !important;
+    }
+  }
+}
+
+.easy-popover[data-popper-reference-hidden='true'] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+// menu
+.mx-context-menu {
+  position: relative;
+  border: none !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+  box-shadow: 5px 5px 10px rgb(0 0 0 / 30%) !important;
+}
+
+.mx-context-menu-items {
+  border-radius: 8px;
+  border: 1px solid #eee;
+  padding: 4px 0;
+  background-color: white;
+}
+
+.mx-context-menu-item {
+  box-sizing: border-box;
+  height: 28px;
+  padding-left: 0 !important;
+
+  .icon {
+    width: 16px !important;
+    height: 28px !important;
+  }
+
+  span:not(.mx-right-arrow) {
+    padding-left: 8px;
+    padding-right: 16px;
+  }
+
+  span.mx-right-arrow {
+    padding-right: 8px;
+  }
+
+  &:hover {
+    background-color: #e1e8f5 !important;
+  }
+
+  .mx-checked-mark {
+    --mx-menu-icon-size: 12px;
+
+    fill: #409eff !important;
+  }
+
+  .mx-icon-placeholder {
+    box-sizing: border-box;
+    padding-left: 12px;
+  }
+}
+
+// 搜索-》删除快捷-》popper
+.easy-search.del-popper {
+  width: 180px;
+  height: 88px;
+  background: #fff;
+  box-shadow: 0 2px 8px 0 rgba(187, 199, 224, 0.5);
+
+  .el-popconfirm__main {
+    margin: 10px 5px;
+    color: #323233;
+
+    .el-popconfirm__icon {
+      font-size: 14px;
+    }
+  }
+
+  .el-popconfirm__action {
+    margin-top: 16px;
+
+    .el-button {
+      width: 46px;
+      height: 24px;
+      padding: 2px 0 4px;
+    }
+
+    .el-button:nth-child(1) {
+      &:hover {
+        background: none;
+      }
+    }
+
+    .el-button:nth-child(2) {
+      border-radius: 2px;
+    }
+  }
+}
+
+.easy-drawer {
+  .el-drawer {
+    .el-drawer__footer {
+      border-top: 1px solid #e6e9ef;
+      padding: 10px 20px;
+
+      .el-button {
+        border: var(--el-border);
+        border-color: var(--el-button-border-color);
+        border-radius: 2px;
+        padding: 0 12px;
+      }
+    }
+
+    .el-drawer__header {
+      height: 46px;
+      border-bottom: 1px solid #e6e9ef;
+      padding: 0 16px !important;
+      font-size: 16px;
+      //font-family: PingFangSC-Regular, 'PingFang SC';
+      margin-bottom: 0;
+      .el-drawer__title,
+      p:first-child {
+        font-weight: var(--dialog-title-weight);
+        color: var(--dialog-title-color);
+      }
+    }
+
+    .el-drawer__body {
+      padding: 0 !important;
+      .fm-cont {
+        padding-inline: 16px;
+        .easy-table {
+          padding-inline: 0;
+        }
+        .cb-cont {
+          border: none;
+          padding-inline: 0;
+          margin-inline: 0;
+          .left:has(> ul:empty) {
+            display: none;
+          }
+          & + .st-cont {
+            margin-top: 0 !important;
+          }
+        }
+      }
+      .sp-cont {
+        margin-top: 16px;
+        padding-inline: 16px;
+        .cond {
+          padding-bottom: 0;
+        }
+        .sc-cont,
+        .cb-cont,
+        .st-cont,
+        .easy-table {
+          padding-inline: 0;
+          margin-inline: 0;
+        }
+        .cb-cont {
+          border: none;
+          height: auto;
+          margin-bottom: 12px;
+          & + .st-cont {
+            margin-top: 0 !important;
+          }
+          .left:has(> ul:empty) {
+            display: none;
+          }
+        }
+      }
+    }
+
+    .drawer-footer {
+      box-sizing: border-box;
+    }
+
+    .page-block {
+      padding: 16px;
+    }
+  }
+}
+
+// 单元格中, 图片+文本显示
+.easy-list .imginfo,
+.easy-table .ag-cell .imginfo {
+  width: 100%;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  line-height: normal;
+  vertical-align: middle;
+  column-gap: 4px;
+
+  & > div {
+    flex-grow: 1;
+    display: inline-flex;
+    flex-direction: column;
+    row-gap: 4px;
+    overflow: hidden;
+
+    & > div {
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .gray {
+      color: #999;
+    }
+
+    .twoline {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      white-space: normal;
+    }
+  }
+}
+
+.easy-floating-bottom-only-summary {
+  .easy-table {
+    .ag-floating-bottom {
+      height: var(--summary-line-height) !important;
+      max-height: var(--summary-line-height) !important;
+      min-height: var(--summary-line-height) !important;
+      box-sizing: var(----summary-line-sizing-type);
+      overflow-y: auto !important;
+      .easy-summary-row {
+        border-bottom-style: none;
+      }
+      .ag-cell-first-right-pinned:not(.ag-cell-range-left):not(
+          .ag-cell-range-single-cell
+        ) {
+        border-left: none;
+      }
+      > div:not(.ag-floating-bottom-full-width-container) {
+        background-color: var(--easy-summary-row-bg-color, #eff3f7);
+      }
+    }
+  }
+}
+
+@keyframes easy-table-horizontal-scroll {
+  0% {
+    box-shadow: rgba(0, 0, 0, 0) 4px 0px 4px;
+  }
+  1%,
+  100% {
+    box-shadow: rgba(0, 0, 0, 0.0588235294) 4px 0px 4px;
+  }
+}
+
+.easy-table {
+  --summary-line-height: 40px;
+
+  // 当向下浮动行仅有统计行时 浮动行高度设置
+  // has选择器可能会造成页面卡顿
+  // .ag-floating-bottom:has(.easy-summary-row:only-child) {
+  //   height: var(--summary-line-height) !important;
+  //   max-height: var(--summary-line-height) !important;
+  //   min-height: var(--summary-line-height) !important;
+  // }
+
+  .ag-floating-bottom {
+    .ag-pinned-left-floating-bottom,
+    .ag-floating-bottom-viewport,
+    .ag-pinned-right-floating-bottom {
+      .easy-summary-row {
+        [col-id='__checkbox'],
+        [col-id='__seq'] {
+          padding-left: 12px !important;
+          overflow: visible;
+          color: var(--easy-secondary-font-color, #7c7f85);
+        }
+        [col-id='__checkbox'] {
+          z-index: 2;
+        }
+        [col-id='__seq'] {
+          z-index: 1;
+        }
+        .ag-cell {
+          border-right-width: 0px;
+          align-items: flex-start;
+        }
+        div {
+          background-color: var(--easy-summary-row-bg-color, #eff3f7);
+        }
+        .ag-cell {
+          padding-inline: 12px !important;
+        }
+      }
+    }
+  }
+
+  // 单元格划中背景色
+  --ag-range-selection-background-color: var(
+    --easy-ag-range-selection-background-color,
+    #f4f8fe
+  ) !important;
+  --ag-font-family: var(--body-font-font-family) !important;
+
+  .ag-cell-focus.no-focus-border {
+    border-color: transparent #eee transparent transparent !important;
+  }
+
+  // fix erp2
+  ///////////////////////////////////////////////////////////////////
+  .ag-ltr
+    .ag-cell-focus:not(.no-focus-border):not(
+      .ag-cell-range-selected
+    ):focus-within {
+    border-color: var(--ag-range-selection-border-color) !important;
+  }
+
+  .ag-cell.ag-cell-range-selected:not(
+      .ag-cell-range-single-cell
+    ).ag-cell-range-left {
+    border-left-color: var(--ag-range-selection-border-color) !important;
+  }
+
+  .ag-cell.ag-cell-range-selected:not(
+      .ag-cell-range-single-cell
+    ).ag-cell-range-top {
+    border-top-color: var(--ag-range-selection-border-color) !important;
+  }
+
+  .ag-cell.ag-cell-range-selected:not(
+      .ag-cell-range-single-cell
+    ).ag-cell-range-right {
+    border-right-color: var(--ag-range-selection-border-color) !important;
+  }
+
+  .ag-cell.ag-cell-range-selected:not(
+      .ag-cell-range-single-cell
+    ).ag-cell-range-bottom {
+    border-bottom-color: var(--ag-range-selection-border-color) !important;
+  }
+
+  .ag-cell-label-container {
+    padding: 0 !important;
+  }
+  ////////////////////////////////////////////////////////////////////////
+
+  .ag-root-wrapper.ag-layout-print {
+    .ag-master-cell {
+      background-color: white;
+      z-index: 1;
+    }
+  }
+
+  .ag-cell-value > .easy-image {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .easy-image:not(:only-child) {
+    margin-right: 8px;
+  }
+
+  // 单元格, 水平行
+  .ag-cell {
+    .hflow {
+      width: 100%;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      line-height: normal;
+      vertical-align: middle;
+    }
+
+    // 单元格, 垂直多列信息
+    .vflow {
+      display: inline-flex;
+      flex-direction: column;
+      row-gap: 4px;
+      overflow: hidden;
+      line-height: normal;
+      vertical-align: middle;
+      width: 100%;
+
+      & > p {
+        display: inline-flex;
+        column-gap: 8px;
+      }
+
+      & > div {
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      .gray {
+        color: gray;
+      }
+    }
+  }
+
+  // 允许表格若无pinned:right的列时最后一列可拖拽修改列宽
+  // 该css会使chrome出现卡顿 故删除
+  // .ag-header-viewport:has(+ .ag-pinned-right-header:not(.ag-hidden)) {
+  //   .ag-header-container {
+  //     .ag-header-row {
+  //       .ag-header-cell:last-child {
+  //         .ag-header-cell-resize {
+  //           display: none;
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
+
+  // TODO 阻止覆盖
+  .ag-header-cell:not([col-id='__checkbox']) {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .ag-cell[col-id='__checkbox'] {
+    .ag-cell-value {
+      text-align: center;
+    }
+  }
+
+  .ag-layout-print {
+    width: 100%;
+  }
+
+  // 横向滚动条动画
+  timeline-scope: --horizontal-scroll;
+  .ag-body-horizontal-scroll-viewport {
+    scroll-timeline: --horizontal-scroll inline;
+  }
+  .ag-pinned-left-cols-container,
+  .ag-pinned-left-header {
+    z-index: 1;
+    animation: easy-table-horizontal-scroll 2s linear 0s forwards;
+    animation-timeline: --horizontal-scroll;
+  }
+}
+
+// ag-grid表头带分组样式
+
+/* .ag-with-header-group {
+  .ag-root-wrapper {
+    border-style: none;
+    border-bottom-style: solid;
+  }
+
+  .ag-pinned-right-header {
+    box-shadow: none !important;
+
+    .ag-header-row-column:last-child {
+      width: 100% !important;
+      margin-right: 0 !important;
+      border-top-right-radius: 2px;
+
+      .ag-header-cell {
+        width: 100% !important;
+      }
+    }
+  }
+
+  // TODO 有一个px偏移
+  .ag-pinned-left-header .ag-header-row-column .ag-header-cell:first-child {
+    border-left: 1px solid var(--ag-border-color, #eee);
+    border-top-left-radius: 2px;
+  }
+
+  .ag-body-viewport {
+    border: 1px solid var(--ag-border-color, #eee);
+  }
+
+  .ag-header {
+    background-color: transparent !important;
+  }
+
+  .ag-header-cell {
+    background-color: #f5f6f8;
+    border-top-width: 2px !important;
+  }
+
+  .ag-header-group-cell-label {
+    background-color: white;
+  }
+
+  .ag-header-row {
+    border-bottom: 1px solid #f5f6f8;
+    box-sizing: content-box !important;
+  }
+
+  .ag-header-group-cell {
+    padding: 0 !important;
+  }
+
+  .ag-header-group-cell::after {
+    display: none !important;
+  }
+
+  .ag-pinned-left-header,
+  .ag-pinned-right-header {
+    border: none !important;
+  }
+
+  .ag-header-group-text {
+    position: relative;
+    top: 8px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    background: green;
+    color: white;
+    padding: 0 4px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+} */
+
+// TODO
+.st-first-check-col,
+.ft-first-check-col,
+.dt-first-check-col {
+  padding: 0 !important;
+
+  .ag-selection-checkbox {
+    margin: 0 !important;
+    height: 100% !important;
+
+    .ag-checkbox {
+      height: 100%;
+      padding: 0;
+
+      .ag-checkbox-input-wrapper {
+        width: 45px;
+        height: calc(100% + 2px);
+        margin-top: -1px;
+        margin-left: -1px;
+        background-color: transparent;
+      }
+
+      .ag-checkbox-input-wrapper.ag-disabled * {
+        cursor: not-allowed;
+      }
+
+      .ag-checkbox-input-wrapper.ag-disabled::before {
+        background-color: var(--easy-hover-bg-color, #f4f4f5);
+      }
+
+      .ag-checkbox-input-wrapper.ag-disabled:hover::before {
+        border-color: #dcdfe6;
+      }
+
+      .ag-checkbox-input-wrapper::before,
+      .ag-checkbox-input-wrapper::after {
+        position: absolute;
+        top: 50% !important;
+        right: 50% !important;
+        left: unset !important;
+      }
+
+      .ag-checkbox-input-wrapper::before {
+        transform: translate(50%, -50%) !important;
+      }
+
+      .ag-checkbox-input-wrapper::after {
+        margin-top: -2px;
+        transform: translate(50%, -50%) rotate(45deg) scale(1.4) !important;
+      }
+
+      .ag-checkbox-input-wrapper.ag-indeterminate::after {
+        margin-top: -1px;
+        width: 8px;
+        transform: translate(50%, -50%) rotate(0deg) scale(1.4) !important;
+      }
+    }
+  }
+}
+
+// cmdbar中输入框
+.cb-cont .cmd-input {
+  border: 1px solid var(--el-border-color);
+  height: 32px !important;
+  border-radius: 2px;
+  margin-right: 8px;
+}
+
+.cb-cont .cmd-input-prefix {
+  white-space: nowrap;
+  line-height: 32px;
+  color: #222;
+  font-size: 14px;
+}
+
+.clean-number-input {
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    display: none;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.sf-popper {
+  max-width: 30vw;
+
+  .el-radio-group {
+    display: flex;
+    margin: 0 20px;
+    justify-content: space-between;
+  }
+
+  .el-radio {
+    margin-right: 8px !important;
+  }
+}
+
+.sf-cascader-popper {
+  .el-cascader-menu {
+    max-width: 30vw;
+  }
+}
+
+// scrollbar
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(
+    --easy-ag-scrollbar-track-background-color,
+    rgb(239, 239, 239)
+  );
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--easy-ag-scrollbar-thumb-background-color, #bfbfbf);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--easy-ag-scrollbar-thumb-hover-background-color, #9e9b9b);
+}
+
+// fix: erp2
+.easy-page,
+.fm-cont {
+  .el-select .el-input .el-select__caret {
+    transform: rotate(0);
+  }
+
+  .el-select .el-input .el-select__caret.is-reverse {
+    transform: rotate(-180deg);
+  }
+}
+
+// el-form-item生成的label for属性会使点击label触发元素的点击事件
+// 需去掉改能力 但el-form-item组件的for属性不生效 故指定pointer-events
+.fm-cont {
+  .el-form-item {
+    label.el-form-item__label[for^='el-id'] {
+      pointer-events: none;
+    }
+  }
+}
+
+// ag-grid的checkbox
+
+/* .ag-theme-balham
+{
+	.ag-checkbox-input-wrapper
+	{
+		--ag-input-focus-box-shadow: none;
+		font-size:20px;
+		width:20px;
+		height:20px;
+
+		input
+		{
+			cursor:pointer
+		}
+
+		&::before
+		{
+			content:"";
+			display:block;
+			width:20px;
+			height:20px;
+			border:1px solid #dcdfe6;
+			background:#fff;
+			border-radius:2px;
+			position:absolute;
+			cursor:pointer;
+		}
+
+		&::after
+		{
+			content:"";
+			transform:rotate(45deg) scale(0);
+			cursor:pointer;
+		}
+
+		&:hover::before
+		{
+			border:1px solid #327de8;
+		}
+
+		&.ag-indeterminate::before
+		{
+			border:1px solid #327de8;
+			background:#327de8;
+		}
+
+		&.ag-indeterminate::after
+		{
+			content:"";
+			display:block;
+			width:12px;
+			height:1px;
+			background:#fff;
+			position:absolute;
+			left:4px;
+			top:9px;
+			transform:scale(1);
+		}
+
+		&.ag-checked::before
+		{
+			border:1px solid #327de8;
+			background:#327de8;
+		}
+
+		&.ag-checked::after
+		{
+			content:"";
+			display:block;
+			width:3px;
+			height:7px;
+			border:1px solid #fff;
+			border-left:0;
+			border-top:0;
+			position:absolute;
+			left:8px;
+			top:5px;
+			transform:rotate(45deg) scale(1.4);
+			transition:transform .15s ease-in 50ms;
+			transform-origin:center;
+		}
+	}
+} */
+
+.easy-cell-in-icon {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--easy-tip-font-color, #a7a9ad) !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--easy-primary-color, #327de8) !important;
+  }
+}
+
+// 对于不支持保留空格的浏览器 white-space设置为pre-wrap 较低优先级
+@supports not (white-space-collapse: preserve) {
+  .easy-table {
+    .ag-cell {
+      white-space: pre-wrap;
+
+      .vflow {
+        & > div {
+          white-space: pre-wrap;
+        }
+      }
+    }
+  }
+}
+// 对于支持保留空格的浏览器 ag-cell及以下所有元素设置保留空格 一个id优先级
+@supports (white-space-collapse: preserve) {
+  .easy-table {
+    .ag-cell:not([col-id='__checkbox']) {
+      white-space-collapse: preserve;
+
+      :is(#easy-preserve-space-only, *) {
+        white-space-collapse: preserve;
+      }
+    }
+  }
+}
+
+.easy-hide-message-repeatnum {
+  .el-message__badge {
+    display: none;
+  }
+}
+
+.easy-table-cell-quick-edit:not(.easy-summary-row .easy-table-cell-quick-edit) {
+  span {
+    display: flex;
+    height: 34px;
+    align-items: center;
+    border: 1px solid rgba(220, 223, 230, 0.3333333333);
+    box-shadow: none;
+    padding: 1px 11px;
+    line-height: 30px;
+    background: #fff;
+    overflow: auto;
+    &:hover {
+      cursor: text;
+    }
+    &:focus {
+      outline: none !important;
+    }
+    &::-webkit-scrollbar {
+      height: 0px;
+    }
+  }
+}
+.disabled-edit {
+  .easy-table-cell-quick-edit:not(
+      .easy-summary-row .easy-table-cell-quick-edit
+    ),
+  &.easy-table-cell-quick-edit:not(
+      .easy-summary-row .easy-table-cell-quick-edit
+    ) {
+    span {
+      border: 1px solid transparent;
+      background: transparent;
+    }
+  }
+}
+
+// 日期选择框当选中shortcut时 shortcut高亮样式
+// 通过在popper-class中指定当前点击shortcut的索引来控制样式
+@for $i from 1 through 15 {
+  .global-selected-date-picker-shortcut-index-#{$i} {
+    .el-picker-panel__sidebar {
+      button:nth-child(#{$i}) {
+        background-color: var(--easy-primary-color);
+        color: #fff;
+      }
+    }
+  }
+}
+
+.easy-table {
+  .el-loading-mask {
+    transition: opacity 2s linear(0 0%, 0 6%, 1 100%);
+  }
+}

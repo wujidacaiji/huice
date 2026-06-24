@@ -1,0 +1,169 @@
+@mixin table_row {
+  // 行合并表格合并单元格是通过绝对定位+元素高度占领多行实现合并展示
+  // 此时若行使用容器查询会使跨行元素展示不全
+  :deep(.ag-row:not([masterdetail] .ag-row)) {
+    container-type: size;
+    container-name: ag-row;
+  }
+
+  :deep(.ag-cell) {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    display: flex;
+    align-items: center;
+
+    &.ag-cell-auto-height.ag-cell-wrap-text {
+      align-items: flex-start;
+    }
+
+    .ag-cell-wrapper {
+      padding-top: 0 !important;
+    }
+
+    > :only-child {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  @container ag-row (height > 70px) {
+    :deep(.ag-cell) {
+      // padding-top: 8px !important;
+      // padding-bottom: 0 !important;
+      align-items: flex-start;
+    }
+  }
+  // 表格单元格边框样式
+  :deep(.ag-ltr) {
+    .ag-cell {
+      border-right: var(--ag-cell-horizontal-border);
+    }
+  }
+  :deep(.ag-row) {
+    border-color: var(--ag-row-border-color, #eee);
+    .ag-cell.ag-cell-last-left-pinned:not(.ag-cell-range-right):not(
+        .ag-cell-range-single-cell
+      ) {
+      border-right-color: var(--ag-border-color, #eee);
+    }
+  }
+}
+
+@mixin table_auto_rowh {
+  .auto-rowh {
+    // :deep(.ag-cell).ag-cell-value > span {
+    //   position: absolute;
+    //   top: calc(50% - 2px);
+    //   transform: translateY(-50%);
+    // }
+
+    :deep(.ag-cell-wrapper) > .ag-cell-value {
+      // padding-bottom: 4px;
+      line-height: normal;
+    }
+  }
+}
+
+@mixin plain_button {
+  border-color: var(--easy-disabled-font-color, #d3d4d6);
+  border-radius: var(--easy-form-item-border-radius, 2px);
+  color: var(--easy-font-color, #242933);
+  min-width: 44px;
+  &:hover {
+    color: var(--easy-primary-color, currentColor);
+    background-color: transparent;
+    border-color: currentColor;
+  }
+  &:active,
+  &:focus {
+    color: var(--easy-primary-color, currentColor);
+    border-color: currentColor;
+  }
+}
+
+@mixin primary_button {
+  min-width: 44px;
+  border-radius: var(--easy-form-item-border-radius, 2px);
+}
+
+@property --table-scrollbar-height {
+  syntax: '<number>';
+  initial-value: 8;
+  inherits: true;
+}
+@mixin table_scrollbar {
+  .easy-table {
+    // 横向滚动条 默认8px hover后12px
+    :deep(.ag-body-horizontal-scroll) {
+      --table-scrollbar-height: 8;
+      transition: --table-scrollbar-height 0.2s ease-in-out;
+      &:has(.ag-body-horizontal-scroll-viewport:hover) {
+        will-change: --table-scrollbar-width;
+        --table-scrollbar-height: 12;
+      }
+      height: calc(var(--table-scrollbar-height) * 1px) !important;
+      min-height: calc(var(--table-scrollbar-height) * 1px) !important;
+      max-height: calc(var(--table-scrollbar-height) * 1px) !important;
+      .ag-body-horizontal-scroll-viewport {
+        height: calc(var(--table-scrollbar-height) * 1px) !important;
+        min-height: calc(var(--table-scrollbar-height) * 1px) !important;
+        max-height: calc(var(--table-scrollbar-height) * 1px) !important;
+        .ag-body-horizontal-scroll-container {
+          height: calc(var(--table-scrollbar-height) * 1px) !important;
+          min-height: calc(var(--table-scrollbar-height) * 1px) !important;
+          max-height: calc(var(--table-scrollbar-height) * 1px) !important;
+        }
+        // &:hover {
+        //   will-change: --table-scrollbar-width;
+        //   --table-scrollbar-height: 12;
+        // }
+        &::-webkit-scrollbar {
+          height: calc(var(--table-scrollbar-height) * 1px);
+        }
+      }
+    }
+    // 纵向滚动条 12px
+    :deep(.ag-body-viewport) {
+      overflow-x: hidden !important;
+      &::-webkit-scrollbar {
+        width: 12px;
+      }
+    }
+    :deep(.ag-center-cols-viewport) {
+      &::-webkit-scrollbar {
+        height: 0;
+      }
+    }
+  }
+}
+
+@mixin table_var {
+  --ag-font-size: 14px;
+  --ag-border-color: var(--easy-ag-cell-border-color, #f4f4f5);
+  --ag-row-hover-color: var(--easy-ag-row-hover-color, #f4f4f5);
+  --ag-cell-horizontal-border: 1px solid var(--easy-ag-cell-border-color, #eee);
+  --ag-row-border-color: var(--easy-ag-cell-border-color, #eee);
+  --ag-cell-widget-spacing: 0;
+  --ag-header-foreground-color: var(--easy-ag-header-foreground-color, #333);
+  --ag-header-background-color: var(--easy-ag-header-background-color, #f8f8f9);
+  --ag-header-column-separator-height: 100%;
+  --ag-selected-row-background-color: var(
+    --easy-ag-selected-row-background-color,
+    #eaf2fc
+  );
+  --ag-range-selection-border-color: var(
+    --easy-ag-range-selection-border-color,
+    #327de8
+  );
+  --ag-range-selection-background-color: var(
+    --easy-ag-range-selection-background-color,
+    rgba(50, 125, 232, 0.2)
+  );
+  --ag-background-color: var(--easy-ag-background-color, #fff);
+  --ag-data-color: var(--easy-ag-data-color, #000);
+}
+
+@mixin left-select {
+  width: 10em;
+  min-width: 120px;
+}

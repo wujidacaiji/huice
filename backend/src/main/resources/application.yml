@@ -1,0 +1,99 @@
+# ====================================================================
+# YAML 文件格式说明：
+# YAML（YAML Ain't Markup Language）是一种人类可读的数据序列化格式
+# 特点：
+#   1. 缩进表示层级关系（空格缩进，不能使用 Tab）
+#   2. key: value 键值对，冒号后必须有空格
+#   3. 列表用 - 表示
+#   4. | 表示多行字符串
+# 参考：https://yaml.org/
+# ====================================================================
+
+spring:
+  application:
+    name: study-backend
+  cloud:
+    import-check:
+      enabled: false
+
+  # ======== 数据源配置：连接 MySQL 数据库 ========
+  # spring.datasource 是 Spring Boot 的自动配置入口
+  # 学习链接：https://docs.spring.io/spring-boot/reference/data/sql.html
+  datasource:
+    # MySQL 8 的 JDBC 驱动类
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # JDBC 连接 URL 参数：
+    # useUnicode=true&characterEncoding=utf-8 → 使用 UTF-8 编码
+    # useSSL=false → 内网环境无需 SSL
+    # serverTimezone=Asia/Shanghai → 设置时区
+    url: jdbc:mysql://8.130.11.169:3310/study?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 4Rpt7l!6DpA
+    # HikariCP：Spring Boot 默认的数据库连接池（性能最好的 Java 连接池）
+    # 学习链接：https://github.com/brettwooldridge/HikariCP
+    hikari:
+      maximum-pool-size: 20  # 连接池最大连接数
+      minimum-idle: 5        # 连接池最小空闲连接数
+
+  # ======== Redis 配置：用于分布式锁、缓存等 ========
+  # Redis（Remote Dictionary Server）：高性能的 Key-Value 存储系统
+  # 学习链接：https://redis.io/docs/latest/
+  redis:
+    enabled: true
+    redisson:
+      # Redisson 配置：基于 Redis 的 Java 分布式框架
+      # singleServerConfig：单节点模式（非集群）
+      # 官方文档：https://github.com/redisson/redisson/wiki/2.-Configuration
+      config: |
+        singleServerConfig:
+          address: "redis://8.130.11.169:6380"
+          password: mz8gVFTs7GAhpU7
+          connectionPoolSize: 4       # 连接池大小
+          connectionMinimumIdleSize: 1 # 最小空闲连接数
+          connectTimeout: 10000        # 连接超时（毫秒）
+          timeout: 3000                # 操作超时（毫秒）
+          retryAttempts: 3             # 重试次数
+          retryInterval: 1500          # 重试间隔（毫秒）
+
+# ======== MyBatis Plus 配置 ========
+# MyBatis Plus 是 MyBatis 的增强工具，简化 CRUD 操作
+# 学习链接：https://baomidou.com/
+mybatis-plus:
+  # Mapper XML 文件位置（classpath: 表示编译后的 classes 目录下）
+  mapper-locations: classpath:mapper/**/*.xml
+  # Entity 类的包路径（MyBatis 自动扫描别名）
+  type-aliases-package: com.huice.study.**.mapper.entity
+  configuration:
+    # 数据库字段下划线命名（db_column）自动映射为 Java 驼峰命名（javaField）
+    # 例：warehouse_name → warehouseName
+    map-underscore-to-camel-case: true
+
+# ======== 雪花算法 ID 生成器配置 ========
+# Snowflake 是 Twitter 开源的分布式 ID 生成算法
+# 通过机器标识 + 时间戳 + 序列号生成 64 位的唯一 ID
+snowflake:
+  key: study-backend
+
+# ======== 日志配置 ========
+# logging.level 是 Spring Boot 的日志级别配置
+# 格式：logging.level.<包名>: <级别>
+# 级别从低到高：TRACE < DEBUG < INFO < WARN < ERROR
+logging:
+  level:
+    com.huice.study: debug       # 项目代码输出 DEBUG 级别日志（开发阶段）
+    org.springframework: info    # Spring 框架输出 INFO 级别日志
+
+management:
+  health:
+    redis:
+      enabled: false
+
+# ======== SpringDoc / Swagger API 文档配置 ========
+# SpringDoc 替代了旧的 SpringFox（Swagger 2）
+# 学习链接：https://springdoc.org/
+springdoc:
+  api-docs:
+    path: /v3/api-docs       # OpenAPI 3.0 JSON 数据接口
+  swagger-ui:
+    path: /swagger-ui.html   # Swagger UI 可视化调试页面
+

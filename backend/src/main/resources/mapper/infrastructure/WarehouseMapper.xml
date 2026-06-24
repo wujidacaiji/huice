@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================
+     MyBatis Mapper XML 映射文件
+     作用：将 Java 接口方法（如 IWarehouseMapper.selectPageByConditions）
+           映射到对应的 SQL 语句。
+
+     学习链接：https://mybatis.org/mybatis-3/sqlmap-xml.html
+     ====================================================================
+-->
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huice.study.infrastructure.mapper.IWarehouseMapper">
+
+    <!--
+    ======== resultMap：数据库列 ←→ Java 属性 映射关系 ========
+    将数据库表的列（column）映射到 Java 对象的属性（property）
+    它是 MyBatis 最核心的功能——ORM（对象关系映射）
+
+    ORM 概念：
+      Object（Java 对象） ↔  Relational（数据库表） ↔ Mapping（映射）
+
+    为什么需要 resultMap？
+      1. 列名和属性名不同时（如 tenant_id → tenantId）需要映射
+      2. 全表字段映射，方便多个 SQL 共用（resultMap="BaseResultMap"）
+
+    <id />：主键列映射
+    <result />：普通列映射
+
+    学习链接：https://mybatis.org/mybatis-3/sqlmap-xml.html#Result_Maps
+    -->
+    <resultMap id="BaseResultMap" type="com.huice.study.infrastructure.mapper.entity.WarehouseEntity">
+        <id column="id" property="id"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="warehouse_code" property="warehouseCode"/>
+        <result column="warehouse_name" property="warehouseName"/>
+        <result column="warehouse_type" property="warehouseType"/>
+        <result column="contact_name" property="contactName"/>
+        <result column="contact_mobile" property="contactMobile"/>
+        <result column="province" property="province"/>
+        <result column="city" property="city"/>
+        <result column="district" property="district"/>
+        <result column="address" property="address"/>
+        <result column="status" property="status"/>
+        <result column="remark" property="remark"/>
+        <result column="sort" property="sort"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!--
+    ======== 分页查询（支持多条件动态筛选） ========
+
+    #{param} 参数占位符（PreparedStatement）：
+      MyBatis 使用 JDBC 的 PreparedStatement + ? 占位符
+      由数据库驱动做参数绑定，防止 SQL 注入
+      始终使用 #{param}，永远不要拼接字符串（$ 有注入风险）
+
+    <where> 和 <if> 动态 SQL：
+      <where> 自动处理 WHERE 关键字和多余的 AND/OR
+      如果所有 <if> 都不满足，则 WHERE 不生成
+      第一个条件前的 AND 会被 <where> 自动去掉
+
+    LIKE 模糊查询：
+      CONCAT('%', #{xxx}, '%') 是 MySQL 函数拼接 % 通配符
+      不要在 Java 代码中拼接 %，而是在 SQL 中通过 CONCAT 处理
+
+    学习链接：
+      https://mybatis.org/mybatis-3/dynamic-sql.html
+      https://mybatis.org/mybatis-3/sqlmap-xml.html#select
+    -->
+    <select id="selectPageByConditions" resultMap="BaseResultMap">
+        SELECT * FROM cfg_warehouse
+        <where>
+            <!-- tenantId 来自 Mapper 接口方法的参数 -->
+            <if test="tenantId != null and tenantId != ''">
+                AND tenant_id = #{tenantId}
+            </if>
+            <!-- query.warehouseName：参数 query 对象的 warehouseName 属性 -->
+            <if test="query.warehouseName != null and query.warehouseName != ''">
+                AND warehouse_name LIKE CONCAT('%', #{query.warehouseName}, '%')
+            </if>
+            <if test="query.warehouseType != null">
+                AND warehouse_type = #{query.warehouseType}
+            </if>
+            <if test="query.status != null">
+                AND status = #{query.status}
+            </if>
+            <if test="query.contactName != null and query.contactName != ''">
+                AND contact_name LIKE CONCAT('%', #{query.contactName}, '%')
+            </if>
+            <if test="query.contactMobile != null and query.contactMobile != ''">
+                AND contact_mobile LIKE CONCAT('%', #{query.contactMobile}, '%')
+            </if>
+        </where>
+        ORDER BY sort ASC, id DESC
+    </select>
+
+    <!-- 按 ID + 租户 ID 查询（多租户隔离） -->
+    <select id="selectByIdAndTenantId" resultMap="BaseResultMap">
+        SELECT * FROM cfg_warehouse
+        WHERE id = #{id} AND tenant_id = #{tenantId}
+    </select>
+
+    <!-- 按 ID + 租户 ID 删除 -->
+    <delete id="deleteByIdAndTenantId">
+        DELETE FROM cfg_warehouse WHERE id = #{id} AND tenant_id = #{tenantId}
+    </delete>
+
+    <!-- 按 ID + 租户 ID 更新 -->
+    <update id="updateByIdAndTenantId">
+        UPDATE cfg_warehouse
+        <!--
+        #{entity.xxx}：参数实体对象的属性
+        #{entity.warehouseCode} 对应 WarehouseEntity.getWarehouseCode()
+        -->
+        SET warehouse_code = #{entity.warehouseCode},
+            warehouse_name = #{entity.warehouseName},
+            warehouse_type = #{entity.warehouseType},
+            contact_name = #{entity.contactName},
+            contact_mobile = #{entity.contactMobile},
+            province = #{entity.province},
+            city = #{entity.city},
+            district = #{entity.district},
+            address = #{entity.address},
+            status = #{entity.status},
+            remark = #{entity.remark},
+            sort = #{entity.sort}
+        WHERE id = #{entity.id} AND tenant_id = #{tenantId}
+    </update>
+
+</mapper>

@@ -1,0 +1,76 @@
+@mixin search-condition {
+  .sc-cont {
+    --sf-font-size: var(--easy-form-item-font-size, 14px);
+    --sf-line-height: var(--easy-form-item-height, 34px);
+    --sf-prefix-width: var(--easy-form-item-label-width, 100px);
+    --sf-prefix-left-space: 4px;
+    --sf-prefix-right-space: 6px;
+    --sf-border-color: var(--easy-form-item-border-color, #d3d4d6);
+    --sf-border-hover-color: var(--easy-primary-color, #327de8);
+    --el-color-primary: var(--easy-primary-color, #327de8);
+    --sf-border-radius: var(--easy-form-item-border-radius, 2px);
+    --el-input-border-radius: var(--easy-form-item-border-radius, 2px);
+    --el-color-primary-light-8: transparent;
+    --sf-input-placeholder-color: var(--easy-tip-font-color, #a7a9ad);
+    --el-text-color-placeholder: var(--easy-tip-font-color, #a7a9ad);
+
+    :deep(.el-input__wrapper ::placeholder) {
+      color: var(--sf-input-placeholder-color) !important; // #a7a9ad;
+    }
+
+    padding: 0 12px;
+    background-color: white;
+    border-radius: 4px;
+    // margin: 0 var(--easy-page-padding-x);
+    margin: 0 12px;
+
+    :deep(.el-input__suffix) {
+      // background: #fff;
+      max-height: calc(100% - 2px);
+      margin: 0 8px 0 -10px;
+    }
+
+    .cond {
+      height: auto;
+      // max-height: 65vh;
+      overflow-y: hidden;
+      padding: 12px 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(172px, 1fr));
+      // grid-auto-flow: dense;
+      gap: 8px;
+      font-size: var(--sf-font-size);
+      overflow-x: hidden;
+    }
+
+    .cond.compact {
+      grid-template-columns: repeat(auto-fit, minmax(172px, 200px));
+    }
+
+    .sf-query-btns {
+      display: flex;
+      flex-direction: row;
+      column-gap: 8px;
+      flex-wrap: nowrap;
+      place-content: flex-start;
+    }
+
+    .sf-query-reset,
+    .sf-query-save {
+      width: 34px;
+      height: 34px;
+      margin: 0 !important;
+      border-radius: 4px;
+      border: 1px solid #dcdcdc;
+    }
+
+    .sf-query-reset {
+      width: 34px;
+    }
+
+    .sf-query-reset:hover {
+      border-color: #2f7ff4;
+      color: #2f7ff4;
+    }
+  }
+}

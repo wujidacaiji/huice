@@ -1,0 +1,86 @@
+:root {
+  // N1
+  --easy-area-bg-color: #f8f8f9;
+  // N8
+  --easy-font-color: #242933;
+  // YB8
+  --easy-primary-color: #327de8;
+  // G8
+  --easy-success-tip-font-color: #00b35a;
+  // R8
+  --easy-fail-tip-font-color: #d40000;
+  // O8
+  --easy-warning-tip-font-color: #ed6a0c;
+  // YB1
+  --easy-default-bg-color: #f9fbfe;
+  // YB2
+  --easy-default-color: #f4f8fe;
+  // YB3
+  --easy-default-selected-bg-color: #eaf2fc;
+  // YB4
+  --easy-default-disabled-color: #c1d8f8;
+  // YB7
+  --easy-default-hover-color: #5b97ed;
+  // YB9
+  --easy-default-active-color: #2864b9;
+  // N2
+  --easy-hover-bg-color: #f4f4f5;
+  // N3
+  --easy-dividing-line-bg-color: #e9e9ea;
+  // N4
+  --easy-disabled-font-color: #d3d4d6;
+  // N5
+  --easy-tip-font-color: #a7a9ad;
+  // N6
+  --easy-secondary-font-color: #7c7f85;
+  // N7
+  --easy-n7-font-color: #50545c;
+  // W
+  --easy-white-color: #ffffff;
+
+  // easy-page 背景色
+  --easy-page-background-color: #f5f5f5;
+  // 表格行hover背景色
+  --easy-ag-row-hover-color: var(--easy-hover-bg-color);
+  // 表格单元格边框颜色
+  --easy-ag-cell-border-color: #eee;
+  // 表格表头文字颜色
+  --easy-ag-header-foreground-color: #333;
+  // 表格表头背景色
+  --easy-ag-header-background-color: var(--easy-area-bg-color);
+  // 表格选中行背景色
+  --easy-ag-selected-row-background-color: var(--easy-default-selected-bg-color);
+  // 表格范围选中单元格边框颜色
+  --easy-ag-range-selection-border-color: var(--easy-primary-color);
+  // 表格范围选中单元格边背景色
+  --easy-ag-range-selection-background-color: var(--easy-default-color);
+  // 表格背景色
+  --easy-ag-background-color: #fff;
+  // 表格文字颜色
+  --easy-ag-data-color: #000;
+  // 表格滚动条颜色
+  --easy-ag-scrollbar-thumb-background-color: #bfbfbf;
+  // 表格滚动条hover颜色
+  --easy-ag-scrollbar-thumb-hover-background-color: #9e9b9b;
+  // 表格滚动条轨迹背景色
+  --easy-ag-scrollbar-track-background-color: rgb(239, 239, 239);
+  // 非主要cmd按钮边框色
+  --easy-cmd-button-border-color: var(--easy-disabled-font-color);
+  // 表单项边框色
+  --easy-form-item-border-color: var(--easy-disabled-font-color);
+  // 表单项边框圆角
+  --easy-form-item-border-radius: 2px;
+  // 表单项文字大小
+  --easy-form-item-font-size: 14px;
+  // 表单项高度
+  --easy-form-item-height: 34px;
+
+  --easy-setting-button-padding: 8px 4px;
+  --easy-setting-button-border-radius: 4px;
+  --el-font-weight-primary: normal;
+  --easy-search-button-initial-color: #999999;
+  // 分割线颜色
+  --easy-line-color: #c8c8c8;
+  // 合计行背景色
+  --easy-summary-row-bg-color: var(--easy-area-bg-color);
+}

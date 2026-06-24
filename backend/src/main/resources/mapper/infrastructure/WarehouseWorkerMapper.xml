@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+  MyBatis Mapper XML —— 定义 SQL 映射的地方。
+
+  核心概念：
+  ① namespace：对应 Java 接口的全限定名，MyBatis 通过 namespace 找到对应的 Mapper 接口。
+  ② SQL 语句的 id：对应 Mapper 接口的方法名（如 selectByWarehouseId）。
+  ③ resultMap：将数据库列名映射到 Java 对象的字段名。
+
+  学习 MyBatis XML 映射器：https://mybatis.org/mybatis-3/zh/sqlmap-xml.html
+-->
+<mapper namespace="com.huice.study.infrastructure.mapper.IWarehouseWorkerMapper">
+
+    <!--
+      resultMap：定义"数据库列 → Java 属性"的映射规则。
+
+      为什么需要这个？
+        数据库列名是下划线风格（warehouse_id, worker_no），
+        Java 字段是驼峰风格（warehouseId, workerNo），
+        resultMap 告诉 MyBatis 如何"翻译"。
+
+      <id>：标记主键列
+      <result>：标记普通列
+      属性解释：
+        column：数据库列名
+        property：Java 实体类的字段名
+
+      学习 MyBatis resultMap：https://mybatis.org/mybatis-3/zh/sqlmap-xml.html#Result_Maps
+    -->
+    <resultMap id="BaseResultMap" type="com.huice.study.infrastructure.mapper.entity.WarehouseWorkerEntity">
+        <id column="id" property="id"/>
+        <result column="warehouse_id" property="warehouseId"/>
+        <result column="worker_no" property="workerNo"/>
+        <result column="worker_name" property="workerName"/>
+        <result column="age" property="age"/>
+        <result column="hire_date" property="hireDate"/>
+        <result column="base_salary" property="baseSalary"/>
+        <result column="performance_salary" property="performanceSalary"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!--
+      SELECT 查询：
+        id="selectByWarehouseId" → 对应接口方法 IWarehouseWorkerMapper.selectByWarehouseId()
+        resultMap="BaseResultMap" → 结果用上面定义的 BaseResultMap 映射
+        #{warehouseId} → MyBatis 参数占位符，从方法参数中取值，自动防 SQL 注入
+        ★ #{} 和 ${} 的区别：
+          #{}：预编译，用 ? 占位，传值 → 安全（防 SQL 注入）
+          ${}：直接拼接字符串 → 不安全（有 SQL 注入风险），仅用于表名/列名动态传入
+    -->
+    <select id="selectByWarehouseId" resultMap="BaseResultMap">
+        SELECT * FROM cfg_warehouse_worker
+        WHERE warehouse_id = #{warehouseId}
+        ORDER BY id ASC
+    </select>
+
+    <delete id="deleteByWarehouseId">
+        DELETE FROM cfg_warehouse_worker WHERE warehouse_id = #{warehouseId}
+    </delete>
+
+    <!--
+      <foreach>：MyBatis 的循环标签，用于组装 IN 查询或批量操作。
+
+      collection="ids" → 对应 @Param("ids") 的参数名
+      item="id" → 循环中的每个元素用 id 引用
+      open="(" separator="," close=")" → 拼接结果：(id1, id2, id3)
+
+      最终 SQL：DELETE FROM cfg_warehouse_worker WHERE id IN (1, 2, 3)
+
+      学习 MyBatis <foreach>：https://mybatis.org/mybatis-3/zh/dynamic-sql.html#foreach
+    -->
+    <delete id="deleteByIds">
+        DELETE FROM cfg_warehouse_worker WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!--
+      批量 INSERT：
+      一次插入多条记录，VALUES 后用逗号分隔多个元组。
+      <foreach collection="list" item="item" separator=",">
+
+      最终 SQL 效果：
+        INSERT INTO cfg_warehouse_worker (...) VALUES
+        (1, 100, 'NO001', '张三', 25, '2025-01-01', ...),
+        (2, 100, 'NO002', '李四', 26, '2025-01-02', ...)
+
+      ★ 一次插多条比 for 循环单条插入快得多（减少数据库连接往返）。
+    -->
+    <insert id="batchInsert">
+        INSERT INTO cfg_warehouse_worker (
+            id, warehouse_id, worker_no, worker_name, age, hire_date,
+            base_salary, performance_salary, create_time, update_time
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.id}, #{item.warehouseId}, #{item.workerNo}, #{item.workerName},
+             #{item.age}, #{item.hireDate}, #{item.baseSalary}, #{item.performanceSalary},
+             #{item.createTime}, #{item.updateTime})
+        </foreach>
+    </insert>
+
+</mapper>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    仓库操作日志 Mapper XML
+    记录每次仓库信息的变更日志（新增、修改、删除等）
+-->
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huice.study.infrastructure.mapper.IWarehouseLogMapper">
+
+    <resultMap id="BaseResultMap" type="com.huice.study.infrastructure.mapper.entity.WarehouseLogEntity">
+        <id column="id" property="id"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="warehouse_id" property="warehouseId"/>
+        <result column="operator" property="operator"/>
+        <result column="message" property="message"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <!-- 按仓库 ID 查询操作日志（按时间倒序排列） -->
+    <select id="selectByWarehouseId" resultMap="BaseResultMap">
+        SELECT * FROM cfg_warehouse_log
+        WHERE warehouse_id = #{warehouseId}
+        AND tenant_id = #{tenantId}
+        ORDER BY create_time DESC
+    </select>
+
+    <!--
+    ======== <foreach> 批量插入 ========
+    用途：一次插入多条记录，相比逐条插入性能高很多（减少网络往返次数）
+
+    <foreach> 属性说明：
+      collection="list"   → 遍历的集合参数名（对应 Mapper 接口中的 List 参数）
+      item="item"         → 每次遍历的元素变量名
+      separator=","       → 每项之间的分隔符
+
+    生成的 SQL：
+      INSERT INTO cfg_warehouse_log (...) VALUES
+      (?, ?, ?, ?, ?, ?),
+      (?, ?, ?, ?, ?, ?),
+      ...（每条记录一组 ?）
+
+    #{item.xxx}：访问当前遍历元素的 xxx 属性
+    #{item.tenantId} 对应 WarehouseLogEntity.getTenantId()
+
+    ======== SQL 注入预防 ========
+    MyBatis 的 #{param} 使用 JDBC PreparedStatement 的 ? 占位符
+    数据库驱动会自动处理特殊字符和转义，从根本上杜绝 SQL 注入
+    永远不要将 ${param}（直接拼接字符串）用于用户输入的值
+
+    学习链接：
+      https://mybatis.org/mybatis-3/dynamic-sql.html#foreach
+      https://www.baeldung.com/mybatis
+    -->
+    <insert id="insertBatch" parameterType="java.util.List">
+        INSERT INTO cfg_warehouse_log (id, tenant_id, warehouse_id, operator, message, create_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.id}, #{item.tenantId}, #{item.warehouseId}, #{item.operator}, #{item.message}, #{item.createTime})
+        </foreach>
+    </insert>
+
+    <!-- 按仓库 ID 删除操作日志 -->
+    <delete id="deleteByWarehouseId">
+        DELETE FROM cfg_warehouse_log
+        WHERE warehouse_id = #{warehouseId}
+        AND tenant_id = #{tenantId}
+    </delete>
+
+</mapper>

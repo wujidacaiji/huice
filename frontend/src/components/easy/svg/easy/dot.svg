@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>切片</title>
+    <g id="页面-1" stroke="none" stroke-width="1" fill-rule="evenodd">
+        <g id="平台订单号查询" transform="translate(-415.000000, -592.000000)">
+            <g id="编组-9备份-6" transform="translate(114.000000, 586.000000)">
+                <g id="后置单位" transform="translate(294.000000, 1.000000)">
+                    <g id="打印备份-2" transform="translate(7.000000, 5.000000)">
+                        <circle id="椭圆形" cx="10" cy="10" r="1.66666667"></circle>
+                        <circle id="椭圆形备份-2" cx="16.6666667" cy="10" r="1.66666667"></circle>
+                        <circle id="椭圆形备份" cx="3.33333333" cy="10" r="1.66666667"></circle>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

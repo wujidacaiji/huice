@@ -1,0 +1,41 @@
+node_modules/
+dist/
+*.local
+.env
+.env.*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Auto-generated
+.vite/
+frontend/auto-imports.d.ts
+frontend/components.d.ts
+frontend/openapi/
+frontend/spec/
+frontend/openapitools.json
+openspec/
+
+# Backend
+backend/target/
+backend/.classpath
+backend/.project
+backend/.settings/
+backend/.factorypath
+.opencode/
+docs/superpowers/

@@ -1,0 +1,14 @@
+:root {
+  --el-color-primary: var(--easy-primary-color);
+  --el-color-success: var(--easy-success-tip-font-color);
+  --el-color-warning: var(--easy-warning-tip-font-color);
+  --el-color-error: var(--easy-fail-tip-font-color);
+  --el-border-color: var(--easy-disabled-font-color, #d3d4d6);
+  --el-border-color-hover: var(--easy-primary-color);
+  --el-input-hover-border-color: var(--easy-primary-color);
+  --el-input-border-radius: 2px;
+  --el-border-radius-base: 2px;
+  --el-color-danger: var(--easy-fail-tip-font-color, #f56c6c);
+  --el-select-font-size: var(--el-font-size-base, 14px);
+  --el-menu-border-color: transparent !important;
+}
