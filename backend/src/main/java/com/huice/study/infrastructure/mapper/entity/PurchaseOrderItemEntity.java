@@ -25,7 +25,7 @@ public class PurchaseOrderItemEntity implements Serializable {
     private String tenantId;
 
     // purchase_id
-    private String purchaseId;
+    private Long  purchaseId;
 
     // sku_id
     private Long skuId;

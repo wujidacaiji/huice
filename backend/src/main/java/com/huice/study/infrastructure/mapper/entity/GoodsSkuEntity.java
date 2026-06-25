@@ -3,6 +3,7 @@ package com.huice.study.infrastructure.mapper.entity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.huice.study.setting.domain.model.types.GoodsSkuStatus;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -29,7 +30,7 @@ public class GoodsSkuEntity implements Serializable {
 
     // merchant_code
     private String merchantCode;
-    private Integer status;
+    private GoodsSkuStatus status;
 
     // purchase_price
     private BigDecimal purchasePrice;
@@ -43,4 +44,8 @@ public class GoodsSkuEntity implements Serializable {
 
     // enabled_merchant_code
     private String enabledMerchantCode;
+
+    public void setStatus(GoodsSkuStatus status) {
+        this.status  = status;
+    }
 }
