@@ -4,23 +4,43 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.time.LocalDateTime;
-@Data
+
+/**
+ * 采购单实体，与数据库purchase_order一一对应
+ */
+@Setter
+@Getter
 @TableName("purchase_order")
 
-public class PurchaseOrderEntity {
+public class PurchaseOrderEntity implements Serializable {
     @TableId(value = "id", type = IdType.ASSIGN_ID) //主键自增
 
-    private BigInteger id;
-    private String tenantId; // tenant_id
-    private String orderNo; // order_no
-    private LocalDateTime purchaseTime; //purchase_time
+    private Long id;
+
+    // tenant_id
+    private String tenantId;
+
+    // order_no
+    private String orderNo;
+
+    // purchase_time
+    private LocalDateTime purchaseTime;
     private BigDecimal freight;
     private String remark;
-    private BigDecimal totalAmount; // total_amount
-    private LocalDateTime createTime; // create_time
-    private LocalDateTime updateTime; // update_time
+
+    // total_amount
+    private BigDecimal totalAmount;
+
+    // create_time
+    private LocalDateTime createTime;
+
+    // update_time
+    private LocalDateTime updateTime;
 }
