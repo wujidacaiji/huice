@@ -20,7 +20,7 @@ public interface GoodsSkuMapper extends BaseMapper<GoodsSkuEntity> {
 
     // IPage 是 MyBatis Plus 的分页模型，Page 是它的实现类。
     // MyBatis Plus 会自动在 SQL 末尾拼接 LIMIT 实现分页，无需手动写 limit
-    IPage<GoodsSkuEntity> selectPageList(Page<GoodsSkuEntity> page, @Param("query") GoodsSkuQuery query);
+    IPage<GoodsSkuEntity> selectGoodsPage(Page<GoodsSkuEntity> page, @Param("query") GoodsSkuQuery query, @Param("tenantId") String tenantId);
 
     // 商家编码查重
     Long countMerchantCode(@Param("merchantCode") String merchantCode);
@@ -28,13 +28,12 @@ public interface GoodsSkuMapper extends BaseMapper<GoodsSkuEntity> {
     // 批量停用或启用
     int  batchUpdateStatus(@Param("idList") List<Long> idList, @Param("status") Integer status);
 
-    // 根据ID+租户查询
+    // 根据
     GoodsSkuEntity selectByIdAndTenantId(@Param("id") Long id, @Param("tenantId") String tenantId);
 
     // 根据ID+租户更新
     int updateByIdAndTenantId(@Param("entity") GoodsSkuEntity entity, @Param("tenantId") String tenantId);
 
     // 根据ID+租户删除
-    @Delete("DELETE FROM goods_sku WHERE id = #{id} AND tenant_id = #{tenantId}")
     void deleteByIdAndTenantId(@Param("id") Long id, @Param("tenantId") String tenantId);
 }

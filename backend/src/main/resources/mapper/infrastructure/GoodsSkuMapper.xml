@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mapper namespace="com.huice.study.infrastructure.mapper.GoodsSkuMapper">
+
+    <!-- 模糊分页查询 -->
+    <select id = "selectGoodsPage" resultType = "com.huice.study.infrastructre.mapper.GoodsSkuMapper">
+        select name, merchant_code, status, purchase_price, supplier
+        from goods_sku
+        where tenant_id = #{tenantId}
+        <!-- 按商品名称搜索 -->
+        <if test="query.name != null and query.name != ''">
+            and name like concat('%',#{query.name},'%')
+        </if>
+        <!-- 按商家编码搜索 -->
+        <if test="query.merchantCode != null and query.merchantCode != ''">
+            and merchant_code like concat('%',#{query.merchantCode},'%')
+        </if>
+    </select>>
+
+    <!-- 商家编码唯一性校验 -->
+    <select id = "countMerchantCode" resultType = "com.huice.study.infrastructre.mapper.GoodsSkuMapper">
+        select count(1)
+        from goods_sku
+        where tenant_id = #{tenantId} and merchant_code = #{merchantCode}
+    </select>
+
+    <!-- 批量停用或启用 -->
+    <update id = "batchUpdateStatus" >
+        update goods_sku
+        set status = #{status}
+        where id in
+        <foreach collection = "idList" item = "id" open="(" searator = "," close= " )">
+            #{id}
+        </foreach>
+    </update>
+
+    <!-- 根据ID+租户查询 -->
+    <select id ="selectByIdAndTenantId" resultType = "com.huice.study.infrastructre.mapper.GoodsSkuMapper">
+        select name, merchant_code, status, purchase_price, supplier
+        from goods_sku
+        where id = #{id} and tenant_id = #{tenantId}
+    </select>
+
+    <!-- 根据ID+租户更新 -->
+    <update id = "updateByIdAndTenantId">
+        update goods_sku
+        set name = #{name},
+            merchant_code = #{merchantCode},
+            purchase_price = #{purchasePrice},
+            supplier = #{supplier},
+            status = #{status},
+            enabled_merchant_code = #{enabledMerchantCode},
+            update_time = NOW()
+            where id = #{id} and tenant_id = #{tenantId}
+    </update>
+
+    <!-- 根据ID+租户删除 -->
+    <delete id = "deleteByIdAndTenantId">
+        delete *
+        from goods_sku
+        where id = #{id} and tenant_id = #{tenantId}
+    </delete>
+</mapper>
+
+

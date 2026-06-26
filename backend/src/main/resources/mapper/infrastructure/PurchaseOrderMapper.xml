@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mapper namespace="com.huice.study.infrastructure.mapper.GoodsSkuMapper">
+
+    <!--分页模糊查询 -->
+    <select id = " selectOrderPage" resultType = "com.huice.study.infrastructre.mapper.GoodsSkuMapper">
+        select po.order_no, po.purchase_time, po. Freight, po. Remark, po.total_amount,
+        from purchase_order po
+        left join purchase_order_item poi on po.id = poi.purchase_id
+        where tenant_id = #{tenantId}
+        <!--按采购单号搜索 -->
+        <if test="query.orderNo != null and query.orderNo != ''">
+            and name like concat('%',#{query.orderNo},'%')
+        </if>
+        <!--按商品名称搜索 -->
+        <if test="query.skuName != null and query.skuName != ''">
+            and name like concat('%',#{query.skuName},'%')
+        </if>
+        <!--按商家编码搜索 -->
+        <if test="query.merchantCode != null and query.merchantCode != ''">
+            and name like concat('%',#{query.merchanrCode},'%')
+        </if>
+        <!--按供应商搜索 -->
+        <if test="query.supplier != null and query.supplier != ''">
+            and name like concat('%',#{query.supplier},'%')
+        </if>
+        order by po.create_time desc
+    </select>
+
+    <!--根据租户ID和采购单ID查找 -->
+    <select id = "selectByIdAndTenant" resultType = "com.huice.study.infrastructre.mapper.GoodsSkuMapper">
+        select po.order_no, po.purchase_time, po. Freight, po. Remark, po.total_amount,
+        from purchase_order po
+        left join purchase_order_item poi on po.id = poi.purchase_id
+        where tenant_id = #{tenantId} and id = #{id}
+    </select>
+
+    <!-- 根据采购单ID和租户ID进行修改更新 -->
+    <update id = "updateByIdAndTenantId">
+        update purchase_order
+        set order_no = #{orderNo},
+            purchase_time = #{purchaseTime},
+            freight = #{freight},
+            remark = #{remark},
+            total_amount = #{totalAmount},
+            update_time = NOW()
+        where id = #{id}, tenant_id = #{tenantId}
+    </update>
+
+    <!-- 采购单号唯一性校验 -->
+    <select id = "countByOrderNoAndTenantId" resultType = "com.huice.study.infrastructre.mapper.GoodsSkuMapper">
+        select count(1)
+        from purchase_order
+        where tenant_id = #{tenantId} and order_no = #{orderNo}
+    </select>
+</mapper>

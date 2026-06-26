@@ -30,7 +30,7 @@ public class PurchaseOrderAggDomainService {
 
     // 校验采购单号唯一性
     public void checkOrderNoUnique(String orderNo){
-        boolean exists = purchaseOrderRepository.existsOrderNo(orderNo);
+        boolean exists = purchaseOrderRepository.isExistsOrderNo(orderNo);
         if (exists) {
             throw new RuntimeException("采购单号已存在，请重新填写！");
         }

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mapper namespace="com.huice.study.infrastructure.mapper.GoodsSkuMapper">
+    <!-- 按采购单id进行查询 -->
+    <select id = "selectListByOrderIdAndTenant" resultType = "com.huice.study.infrastructure.mapper.entity.PurchaseOrderItemEntity">
+        select  purchase_price, supplier, quantity, total_amount
+        from purchase_order_item
+        where purchase_id = #{orderId} and tenant_id = #{tenantId}
+    </select>
+
+    <!-- 批量插入新明细 -->
+    <insert id="batchInsert">
+        insert into purchase_order_item
+        (tenant_id, purchase_id, sku_id, sku_name, merchant_code, purchase_price, supplier, quantity, total_amount, create_time, update_time)
+        values
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{tenantId},
+            #{purchaseId},
+            #{skuId},
+            #{skuName},
+            #{merchantCode},
+            #{purchasePrice},
+            #{supplier},
+            #{quantity},
+            #{totalAmount},
+            now(),
+            now()
+            )
+        </foreach>
+    </insert>
+
+    <!-- 根据采购单ID删除明细 -->
+    <delete id="deleteByPurchaseIdAndTenantId">
+        delete from purchase_order_item
+        where purchase_id = #{purchaseId} and tenant_id = #{tenantId}
+    </delete>
+</mapper>

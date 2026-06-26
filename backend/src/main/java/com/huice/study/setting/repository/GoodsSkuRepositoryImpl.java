@@ -35,7 +35,7 @@ public class GoodsSkuRepositoryImpl implements GoodsSkuRepository {
         // 获取当前登录租户ID
         String tenantId = TenantContextHolder.ensureTenantId();
         Page<GoodsSkuEntity> page = new Page<>(query.getCurrentPage(), query.getPageSize());
-        IPage<GoodsSkuEntity> poPage = goodsSkuMapper.selectPageList(page, query);
+        IPage<GoodsSkuEntity> poPage = goodsSkuMapper.selectGoodsPage(page, query,tenantId);
 
         // 自动批量把PO转为Domain业务对象
         return poPage.convert(this::poToDomain);

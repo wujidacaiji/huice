@@ -4,7 +4,6 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.huice.study.infrastructure.mapper.entity.PurchaseOrderEntity;
-import com.huice.study.setting.domain.model.entity.PurchaseOrder;
 import com.huice.study.setting.domain.model.query.PurchaseOrderQuery;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -15,17 +14,15 @@ import org.apache.ibatis.annotations.Param;
 @Mapper
 public interface PurchaseOrderMapper  extends BaseMapper<PurchaseOrderEntity> {
 
-    // 多页模糊查询
-    IPage<PurchaseOrderEntity> selectPageList(Page<PurchaseOrderEntity> page,@Param("query") PurchaseOrderQuery query);
-
     // 采购单号唯一性校验
-    Long countByOrderNo(@Param("orderNo") String orderNo);
+    Long countByOrderNoAndTenantId(@Param("orderNo") String orderNo, @Param("tenantId") String tenantId);
 
-    void updateByIdAndTenantId(PurchaseOrderEntity po, String tenantId);
+    // 根据采购单ID和租户ID进行修改更新
+    void updateByIdAndTenantId(@Param("po") PurchaseOrderEntity po, @Param("tenantId") String tenantId);
 
-    PurchaseOrderEntity selectByIdAndTenant(Long id, String tenantId);
+    // 根据租户ID和采购单ID查找
+    PurchaseOrderEntity selectByIdAndTenant(@Param("id") Long id, @Param("tenantId") String tenantId);
 
-    Long countByOrderNoAndTenant(String orderNo, String tenantId);
-
-    IPage<PurchaseOrderEntity> selectOrderPage(Page<PurchaseOrderEntity> page, PurchaseOrderQuery query, String tenantId);
+    // 分页模糊查询
+    IPage<PurchaseOrderEntity> selectOrderPage(Page<PurchaseOrderEntity> page,@Param("query") PurchaseOrderQuery query, @Param("tenantId") String tenantId);
 }

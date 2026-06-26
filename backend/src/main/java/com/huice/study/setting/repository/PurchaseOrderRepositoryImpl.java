@@ -67,7 +67,7 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepository {
         if (orderEntity == null) {
             return null;
         }
-        List<PurchaseOrderItemEntity> itemEntityList = purchaseOrderItemMapper.selectListByOrderIdAndTenant(id, tenantId);
+        List<PurchaseOrderItemEntity> itemEntityList = purchaseOrderItemMapper.selectListByPurchaseIdAndTenant(id, tenantId);
 
         PurchaseOrderAgg agg = new PurchaseOrderAgg();
         agg.setMainOrder(poToDomain(orderEntity));
@@ -122,9 +122,9 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepository {
 
     // 校验单号唯一
     @Override
-    public boolean existsOrderNo(String orderNo) {
+    public boolean isExistsOrderNo(String orderNo) {
         String tenantId = TenantContextHolder.ensureTenantId();
-        Long count = purchaseOrderMapper.countByOrderNoAndTenant(orderNo, tenantId);
+        Long count = purchaseOrderMapper.countByOrderNoAndTenantId(orderNo, tenantId);
         return count > 0;
     }
 

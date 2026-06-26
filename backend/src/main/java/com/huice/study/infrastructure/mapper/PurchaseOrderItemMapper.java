@@ -16,13 +16,11 @@ import java.util.List;
 public interface PurchaseOrderItemMapper extends BaseMapper<PurchaseOrderItemEntity> {
 
     // 根据订单ID删除明细
-    @Delete("DELETE FROM purchase_order_item WHERE purchase_id = #{purchaseId}")
-    void deleteByPurchaseId(@Param("purchaseId") Long purchaseId);
+    void deleteByPurchaseIdAndTenantId(@Param("purchaseId") Long purchaseId, @Param("tenantId") String tenantId);
 
     // 批量插入明细
     int batchInsert(@Param("list") List<PurchaseOrderItemEntity> itemList);
 
-    void deleteByPurchaseIdAndTenantId(Long id, String tenantId);
-
-    List<PurchaseOrderItemEntity> selectListByOrderIdAndTenant(Long id, String tenantId);
+    // 根据采购单ID查询
+    List<PurchaseOrderItemEntity> selectListByPurchaseIdAndTenant(@Param("purcahseId") Long purcahseId, @Param("tenantId") String tenantId);
 }
